@@ -32,8 +32,39 @@
 </header>
 
 <main>
-    <h1 class="main-title">Suas ideias começam aqui!</h1>
+    
+    
+    <div class="gallery-box">
+        <h1 class="main-title">Suas ideias começam aqui!</h1>
 
+        <!-- Controles -->
+        <div class="controls">
+            <label>Colunas:</label>
+            <select id="cols">
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
+            <button id="refresh">Atualizar</button>
+        </div>
+
+        <!-- Galeria -->
+        <div id="gallery" class="gallery">
+            @foreach($images as $img)
+                <div class="card">
+                    <a href="{{ route('image.show', $img->id) }}">
+                        <img src="{{ $img->image }}" alt="" class="card-img">
+                    </a>
+
+                    <p class="meta"><strong>Título:</strong> {{ $img->title }}</p>
+                    <p class="meta"><strong>Tag:</strong> {{ $img->tag }}</p>
+
+                </div>
+            @endforeach
+        </div>
+
+    </div>
+<!-- 
     <fieldset class="gallery-box">
         <legend>Galeria</legend>
 
@@ -54,24 +85,48 @@
         <table id="imagesTable" role="grid" cellspacing="14" cellpadding="14">
             <tbody>
             @foreach($images as $img)
-                <a href="{{ route('image.show', $img->id) }}">
-                    <img src="{{ $img->image }}"
-                         class="gallery-img"
-                         data-title="{{ $img->title }}"
-                         data-tag="{{ $img->tag }}">
-                </a>
+                <tr>
+                    <td>
+                        <a href="{{ route('image.show', $img->id) }}">
+                            <img src="{{ $img->image }}"
+                                class="gallery-img"
+                                data-title="{{ $img->title }}"
+                                data-tag="{{ $img->tag }}">
+                        </a>
+                    </td>
+                </tr>
             @endforeach
+
             </tbody>
         </table>
 
         <noscript>
             <p>Ative o JavaScript para visualizar as imagens corretamente.</p>
         </noscript>
-    </fieldset>
+    </fieldset> -->
 </main>
 
 
 <script>
+
+function removeImage(id) {
+    document.getElementById('remove-form-' + id).submit();
+}
+
+const gallery = document.getElementById('gallery');
+const colsSelect = document.getElementById('cols');
+
+function updateCols() {
+    gallery.style.gridTemplateColumns = `repeat(${colsSelect.value}, 1fr)`;
+}
+
+document.getElementById('refresh').addEventListener('click', updateCols);
+colsSelect.addEventListener('change', updateCols);
+
+updateCols();
+
+
+
 (function () {
 
     const table = document.getElementById('imagesTable').querySelector('tbody');

@@ -177,3 +177,47 @@ td {
     font-size: 14px;
     opacity: 0.85;
 }
+
+main {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.gallery-box {
+    width: 95%;
+    max-width: 1200px;
+    background: #1a1a1a;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #333;
+}
+
+.gallery-box h1 {
+    text-align: center;
+    margin-bottom: 26px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+}
+
+
+.gallery {
+    display: grid;
+    gap: 22px;
+}
+
+.card {
+    background: #181818;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid #333;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.card-img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}

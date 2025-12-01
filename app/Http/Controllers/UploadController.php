@@ -124,14 +124,19 @@ class UploadController extends Controller
 
 
     //PDF
-    public function makepdf() {
+    public function makepdf( string $id) {
     // Busca todas as imagens com os usuários que as enviaram
-    $images = Image::with(['user'])->get();
+    // $images = Image::findOrFail($id);
+    // $images = Image::with(['user'])->get();
+
+    $image = Image::with('user')->findOrFail($id);
+
+
 
     // Passa $images para a view
-    $pdf = Pdf::loadView('imagedata-pdf', ['images' => $images]);
+    $pdf = Pdf::loadView('imagedata-pdf', ['images' => $image]);
 
-    $pdf = Pdf::loadView('imagedata-pdf', ['images' => $images])
+    $pdf = Pdf::loadView('imagedata-pdf', ['images' => $image])
           ->setOptions([
               'isRemoteEnabled' => true, // habilita URLs externas
           ]);

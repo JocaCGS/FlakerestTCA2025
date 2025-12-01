@@ -91,24 +91,22 @@
 
     <table class="images-table">
         <tbody>
-            @foreach($images as $img)
                 <tr>
                     <td>
-                        <img src="{{ $img->image }}" style="width:120px; height:auto; display:block; margin:auto;">
-                        <span class="image-title">{{ $img->title }}</span>
-                        <span class="image-tag">{{ $img->tag }}</span>
+                        <img src="{{ $images->image }}" style="width:120px; height:auto; display:block; margin:auto;">
+                        <span class="image-title">{{ $images->title }}</span>
+                        <span class="image-tag">{{ $images->tag }}</span>
                         <br>
-                        <span class="image-user">Postado por: {{ $img->user->name }}</span>
+                        <span class="image-user">Postado por: {{ $images->user->name }}</span>
                         <br>
 
-                        <span class="image-user">E-mail: {{ $img->user->email }}</span>
+                        <span class="image-user">E-mail: {{ $images->user->email }}</span>
 
                         <br>
-                        <span class="image-user">Horário: {{ $img->created_at }}</span>
+                        <span class="image-user">Horário: {{ $images->created_at }}</span>
 
                     </td>
                 </tr>
-            @endforeach
         </tbody>
     </table>
 
