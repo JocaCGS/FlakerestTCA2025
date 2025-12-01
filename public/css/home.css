@@ -1,0 +1,179 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    font-family: 'Figtree', sans-serif;
+    color: #f0f0f0;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+header {
+    width: 100%;
+    padding: 16px 28px;
+    background: #181818;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #E60023;
+    letter-spacing: 1px;
+}
+
+/* AÇÕES DO HEADER */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* BOTÕES GERAIS DO HEADER */
+.header-actions a,
+.header-actions button {
+    background: #E60023;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.25s ease;
+    box-shadow: 0 0 0 transparent;
+}
+
+.header-actions a:hover,
+.header-actions button:hover {
+    background: #c2001d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(230, 0, 35, 0.35);
+}
+
+/* Corrige o form do logout */
+.header-actions form {
+    display: flex;
+    align-items: center;
+}
+
+/* ============================= */
+/* TÍTULO PRINCIPAL */
+/* ============================= */
+
+main h1 {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+/* ============================= */
+/* GALERIA (fieldset) */
+/* ============================= */
+
+fieldset {
+    margin: 32px auto;
+    width: 95%;
+    max-width: 1300px;
+    border: 1px solid #333;
+    border-radius: 18px;
+    padding: 26px;
+    background: #1a1a1a;
+}
+
+legend {
+    padding: 0 12px;
+    font-weight: 700;
+    font-size: 19px;
+    color: #f0f0f0;
+}
+
+/* CONTROLES (colunas + refresh) */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.controls select,
+.controls button {
+    background: #222;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.controls button:hover,
+.controls select:hover {
+    border-color: #E60023;
+}
+
+/* ============================= */
+/* TABELA */
+/* ============================= */
+
+table {
+    width: 100%;
+}
+
+td {
+    vertical-align: top;
+}
+
+/* ============================= */
+/* CARD DA IMAGEM */
+/* ============================= */
+
+.card {
+    background: #111;
+    padding: 14px;
+    border-radius: 14px;
+    text-align: center;
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    background: #171717;
+}
+
+/* ============================= */
+/* IMAGEM */
+/* ============================= */
+
+.gallery-img {
+    width: 100%;
+    max-width: 240px;
+    border-radius: 14px;
+    display: block;
+    margin: 0 auto 10px;
+    cursor: pointer;
+}
+
+/* ============================= */
+/* CAPTION */
+/* ============================= */
+
+.caption {
+    font-size: 14px;
+    opacity: 0.85;
+}

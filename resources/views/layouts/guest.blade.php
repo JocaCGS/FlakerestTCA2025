@@ -1,33 +1,76 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+    <title>FLAKEREST</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+    <!-- Fonte principal -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700,800&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
-        <link rel="stylesheet" href="{{asset('css/app.css')}}">
+    <!-- CSS global -->
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 
-        <script src="{{asset('js/app.js')}} defer"></script>
+    <!-- CSS exclusivo -->
+    @if (request()->routeIs('login'))
+        <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+    @elseif (request()->routeIs('register'))
+        <link rel="stylesheet" href="{{ asset('css/register.css') }}">
+    @endif
+</head>
 
-    </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
+<body>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
+    <!-- Container dinâmico -->
+    @if (request()->routeIs('register'))
+        <div class="register-container">
+    @else
+        <div class="page-container">
+    @endif
+
+        <!-- Logo -->
+        <div class="auth-logo">
+            <img src="{{ asset('images/flakerest.jpg') }}" alt="Flakerest Icon">
         </div>
-    </body>
+
+        <!-- Marca -->
+        <div class="brand-name">
+            <span class="flake">FLAKE</span><span class="rest">REST</span>
+        </div>
+
+        <!-- Títulos -->
+        @if (request()->routeIs('login'))
+            <div class="welcome-text">
+                <h1>Bem-vindo de volta 👋</h1>
+                <p>Entre na sua conta e continue explorando tudo que o Flakerest tem pra te oferecer.</p>
+            </div>
+        @elseif (request()->routeIs('register'))
+            <div class="welcome-text">
+                <h1>Crie sua conta ✨</h1>
+                <p>Junte-se ao Flakerest e comece seu lugar para colecionar o que te inspira.</p>
+            </div>
+        @endif
+
+        <!-- Card do formulário -->
+        <div class="auth-card">
+            {{ $slot }}
+
+            @if (request()->routeIs('login'))
+                <p class="register-hint">
+                    Novo por aqui?
+                    <a href="{{ route('register') }}">Criar conta</a>
+                </p>
+            @elseif (request()->routeIs('register'))
+                <p class="register-hint">
+                    Já tem conta?
+                    <a href="{{ route('login') }}">Entrar</a>
+                </p>
+            @endif
+        </div>
+
+    </div> <!-- fecha container -->
+
+</body>
 </html>

@@ -1,0 +1,83 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CORPO */
+body {
+    background: #111;
+    font-family: 'Figtree', sans-serif;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 12px;
+}
+
+/* HEADER (MAIOR DE NOVO) */
+.header {
+    width: 100%;
+    padding: 16px 28px;         /* aumentado */
+    background: #181818;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 30px;            /* aumentado */
+    font-weight: 900;
+    color: #E60023;
+    letter-spacing: 2px;
+}
+
+/* TÍTULO */
+h1 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 14px 0;
+    text-align: center;
+}
+
+/* IMAGEM (PEQUENA) */
+img {
+    max-width: 25%;             /* continua pequena */
+    border-radius: 10px;
+    border: 1px solid #333;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+    margin-bottom: 10px;
+}
+
+/* TAG */
+p {
+    font-size: 14px;
+    background: #1a1a1a;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    margin-bottom: 10px;
+}
+
+/* BOTÃO VOLTAR (MAIOR DE NOVO) */
+a {
+    background: #E60023;
+    padding: 10px 20px;         /* aumentado */
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;            /* aumentado */
+    transition: 0.25s ease;
+}
+
+a:hover {
+    background: #b5001b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(230, 0, 35, 0.35);
+}

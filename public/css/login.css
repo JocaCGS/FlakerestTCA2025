@@ -1,0 +1,162 @@
+/* RESET para remover margens e evitar scroll desnecessário */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Garante que o fundo cubra toda a tela e não permita scroll */
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111111;
+    font-family: 'Figtree', sans-serif;
+}
+
+/* Container PRINCIPAL que ocupa toda a tela */
+.page-container {
+    width: 100%;
+    height: 100%; /* garante que ocupe 100% da tela */
+    background: #111111;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 60px;
+    overflow: hidden; /* impede scroll dentro do container */
+}
+
+/* Ícone */
+.auth-logo img {
+    width: 85px;
+    height: 85px;
+    border-radius: 18px;
+    object-fit: cover;
+    margin-bottom: 18px;
+}
+
+/* Nome da marca */
+.brand-name {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 3px;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    user-select: none;
+}
+
+.brand-name .flake {
+    color: #E60023;
+}
+
+.brand-name .rest {
+    color: #FFFFFF;
+}
+
+/* Texto de boas-vindas */
+.welcome-text {
+    text-align: center;
+    max-width: 380px;
+    margin-bottom: 25px;
+    color: #E1E1E1;
+}
+
+.welcome-text h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #FFFFFF;
+}
+
+.welcome-text p {
+    font-size: 15px;
+    opacity: 0.85;
+}
+
+/* Card do form */
+.auth-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px;
+    background: #1F1F1F;
+    border-radius: 18px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.55);
+    animation: fadeIn 0.4s ease-out;
+    color: white;
+    max-height: calc(100vh - 250px); /* Evita estourar a tela */
+    overflow-y: auto; /* Caso o conteúdo seja maior, scroll APENAS dentro do card */
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #2D2D2D;
+    background: #111111;
+    color: #E1E1E1;
+    border-radius: 12px;
+    outline: none;
+    transition: 0.25s;
+}
+
+input:focus {
+    border-color: #E60023;
+    box-shadow: 0 0 7px rgba(230, 0, 35, 0.45);
+}
+
+/* Labels */
+label {
+    font-weight: 600;
+    color: #E1E1E1;
+}
+
+/* Botão */
+button,
+.x-primary-button {
+    width: 100%;
+    background-color: #E60023 !important;
+    color: white !important;
+    padding: 12px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 18px;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover,
+.x-primary-button:hover {
+    background-color: #c2001d !important;
+    transform: scale(1.03);
+}
+
+/* Link Criar Conta */
+.register-hint {
+    margin-top: 22px;
+    text-align: center;
+    font-size: 14px;
+    color: #CCCCCC;
+}
+
+.register-hint a {
+    color: #E60023;
+    font-weight: 600;
+}
+
+.register-hint a:hover {
+    text-decoration: underline;
+}
+
+/* Animação */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+    }
+}

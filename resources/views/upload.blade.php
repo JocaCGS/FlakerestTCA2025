@@ -1,46 +1,54 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Upload Image</title>
+    <title>FLAKEREST</title>
+    <link rel="stylesheet" href="{{ asset('css/upload.css') }}">
 </head>
 <body>
 
-    <h1>Upload Image</h1>
+<header>
+    <span class="logo">FLAKEREST</span>
 
-    <form action="{{ route('upload.store') }}" method="POST" enctype="multipart/form-data">
-        @csrf
+    <div class="header-actions">
+        <a href="{{ route('home') }}">Voltar</a>
+    </div>
+</header>
 
-        <!-- Image input -->
-        <div>
-            <label for="image">Image:</label>
-            <input type="file" name="image" id="image" required>
-        </div>
+<main>
+    <div class="upload-box">
 
-        <br>
+        <h1>Enviar Nova Imagem</h1>
 
-        <!-- Title input -->
-        <div>
-            <label for="title">Title:</label>
-            <input type="text" name="title" id="title" required>
-        </div>
+        <form action="{{ route('upload.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
 
-        <br>
+            <!-- Image input -->
+            <div class="field">
+                <label for="image">Imagem</label>
+                <input type="file" name="image" id="image" required>
+            </div>
 
-        <!-- Tag input -->
-        <div>
-            <label for="tag">Tag:</label>
-            <input type="text" name="tag" id="tag">
-        </div>
+            <!-- Title input -->
+            <div class="field">
+                <label for="title">Título</label>
+                <input type="text" name="title" id="title" required>
+            </div>
 
-        <br><br>
+            <!-- Tag input -->
+            <div class="field">
+                <label for="tag">Tag</label>
+                <input type="text" name="tag" id="tag">
+            </div>
 
-        <!-- Buttons -->
-        <div>
-            <a href="{{ route('home') }}">Go Back</a>
-            <button type="submit">Upload</button>
-        </div>
-    </form>
+            <!-- Buttons -->
+            <div class="actions">
+                <button type="submit">Enviar Imagem</button>
+            </div>
+        </form>
+
+    </div>
+</main>
 
 </body>
 </html>

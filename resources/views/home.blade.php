@@ -1,150 +1,124 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <title>Your ideas start here</title>
-  <!-- No CSS as requested -->
+    <meta charset="utf-8">
+    <title>FLAKEREST</title>
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
 </head>
+
 <body>
 
-  <!-- Header / top bar -->
-  <header>
-    <div style="display:block;">
-      <!-- Left: Logo -->
-      <span>Logo</span>
+<header class="header">
+    <span class="logo">FLAKEREST</span>
 
-      <!-- Search box -->
-      <!-- <form method="GET" action="{{ route('upload.search') }}">
-          <input type="text" name="search" placeholder="Search for" />
-          <button type="submit">search</button>
-      </form> -->
+    <div class="header-actions">
 
-</form>
+        <a class="btn action-btn" href="{{ route('upload') }}">
+            Carregar Imagem
+        </a>
 
+        <a class="btn action-btn" href="{{ route('userimages') }}">
+            Minhas Imagens
+        </a>
 
-      <!-- Title dropdown -->
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn logout-btn">
+                Desconectar
+            </button>
+        </form>
 
-      <!-- Upload button -->
-      <a id="uploadBtn" href="{{ route('upload') }}">Upload</a>
-
-      <a id="seeImages" href="{{ route('userimages') }}">See your uploaded images</a>
-
-
-      <form method="POST" action="{{ route('logout') }}">
-          @csrf
-          <button type="submit">Logout</button>
-      </form>
-      
     </div>
-  </header>
+</header>
 
-  <!-- Main page title -->
-  <main>
-    <h1 style="text-align:center;">Your ideas start here</h1>
+<main>
+    <h1 class="main-title">Suas ideias começam aqui!</h1>
 
-    <!-- Big container that visually groups the image area (no CSS, so simple fieldset) -->
-    <fieldset>
-      <legend>Gallery</legend>
+    <fieldset class="gallery-box">
+        <legend>Galeria</legend>
 
-      <!-- Controls above gallery -->
-      <div>
-        <label for="cols">Columns:</label>
-        <select id="cols">
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-        </select>
+        <div class="controls">
+            <label for="cols">Colunas:</label>
 
-        <button id="refresh">Refresh</button>
-      </div>
+            <select id="cols" class="select-input">
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+            </select>
 
-      <!-- The Pinterest-like grid implemented as a table -->
-      <!-- Using a table so layout is predictable without CSS. Each cell contains a single image -->
-      <table id="imagesTable" role="grid" cellspacing="8" cellpadding="8" border="1" style="width:100%;">
-        <tbody>
+            <button id="refresh" class="btn refresh-btn">
+                Atualizar
+            </button>
+        </div>
+
+        <table id="imagesTable" role="grid" cellspacing="14" cellpadding="14">
+            <tbody>
             @foreach($images as $img)
-              <a href="{{ route('image.show', $img->id) }}">
-                  <img src="{{ $img->image }}" 
-                      style="width: 200px; height: auto; margin: 10px;"
-                      data-title="{{ $img->title }}"
-                      data-tag="{{ $img->tag }}">
-              </a>
-          @endforeach
-
-        </tbody>
+                <a href="{{ route('image.show', $img->id) }}">
+                    <img src="{{ $img->image }}"
+                         class="gallery-img"
+                         data-title="{{ $img->title }}"
+                         data-tag="{{ $img->tag }}">
+                </a>
+            @endforeach
+            </tbody>
         </table>
 
-
-      <!-- Static fallback images for demo (will be overwritten when JS runs) -->
-      <noscript>
-        <p>JavaScript is disabled. Showing static images.</p>
-        <table border="1" cellspacing="8" cellpadding="8">
-          <tr>
-            <td><img src="/mnt/data/5a3100f2-050d-490d-a321-e4f438bea428.png" alt="Demo image 1" width="200"></td>
-            <td><img src="/mnt/data/5a3100f2-050d-490d-a321-e4f438bea428.png" alt="Demo image 2" width="200"></td>
-            <td><img src="/mnt/data/5a3100f2-050d-490d-a321-e4f438bea428.png" alt="Demo image 3" width="200"></td>
-          </tr>
-        </table>
-      </noscript>
+        <noscript>
+            <p>Ative o JavaScript para visualizar as imagens corretamente.</p>
+        </noscript>
     </fieldset>
-  </main>
+</main>
 
-  <!-- Simple script to populate the table from an API or from demo data -->
-  <script>
+
+<script>
 (function () {
 
-  var table = document.getElementById('imagesTable').getElementsByTagName('tbody')[0];
+    const table = document.getElementById('imagesTable').querySelector('tbody');
 
-  function buildGrid(cols) {
-    cols = parseInt(cols) || 3;
+    function buildGrid(cols) {
+        cols = parseInt(cols) || 3;
 
-    // pegar todas as imagens renderizadas pelo Blade
-    var imgs = table.querySelectorAll("img");
+        const imgs = table.querySelectorAll("img");
+        table.innerHTML = "";
 
-    // limpar tabela
-    table.innerHTML = "";
+        let row;
+        imgs.forEach((img, i) => {
 
-    var row;
-    imgs.forEach(function(img, i) {
+            if (i % cols === 0) {
+                row = document.createElement('tr');
+                table.appendChild(row);
+            }
 
-      if (i % cols === 0) {
-        row = document.createElement('tr');
-        table.appendChild(row);
-      }
+            const td = document.createElement('td');
+            const wrapper = document.createElement('div');
+            wrapper.classList.add('card');
 
-      var td = document.createElement('td');
-      var wrapper = document.createElement('div');
+            wrapper.appendChild(img);
 
-      // mover a imagem original
-      wrapper.appendChild(img);
+            const caption = document.createElement('div');
+            caption.classList.add('caption');
+            caption.textContent = img.dataset.title + " - " + img.dataset.tag;
 
-      // criar caption baseado no banco
-      var caption = document.createElement('div');
-      caption.textContent = img.dataset.title + " - " + img.dataset.tag;
+            wrapper.appendChild(caption);
+            td.appendChild(wrapper);
+            row.appendChild(td);
 
-      wrapper.appendChild(caption);
-      td.appendChild(wrapper);
-      row.appendChild(td);
+        });
+    }
 
+    document.getElementById('refresh').addEventListener('click', () => {
+        buildGrid(document.getElementById('cols').value);
     });
-  }
 
-  // refresh
-  document.getElementById('refresh').addEventListener('click', function() {
+    document.getElementById('cols').addEventListener('change', function () {
+        buildGrid(this.value);
+    });
+
     buildGrid(document.getElementById('cols').value);
-  });
-
-  // mudança de colunas
-  document.getElementById('cols').addEventListener('change', function() {
-    buildGrid(this.value);
-  });
-
-  // iniciar
-  buildGrid(document.getElementById('cols').value);
 
 })();
 </script>
-
 
 </body>
 </html>

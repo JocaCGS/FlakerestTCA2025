@@ -1,0 +1,141 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111111;
+    font-family: 'Figtree', sans-serif;
+}
+
+/* Tela */
+.register-container {
+    width: 100%;
+    height: 100%;
+    background: #111111;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 55px;
+}
+
+/* Logo */
+.auth-logo img {
+    width: 85px;
+    height: 85px;
+    border-radius: 18px;
+    object-fit: cover;
+    margin-bottom: 16px;
+}
+
+/* Marca FLAKEREST */
+.brand-name {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    font-size: 40px;
+    font-weight: 800;
+}
+
+.brand-name .flake { color: #E60023; }
+.brand-name .rest  { color: #FFFFFF; }
+
+/* Texto inicial */
+.welcome-text {
+    color: #E1E1E1;
+    text-align: center;
+    margin-bottom: 22px;
+    max-width: 360px;
+}
+
+.welcome-text h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: white;
+}
+
+.welcome-text p {
+    margin-top: 5px;
+    font-size: 15px;
+    opacity: .85;
+}
+
+/* Card */
+.auth-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px;
+    background: #1F1F1F;
+    border-radius: 18px;
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.55);
+    animation: fadeIn 0.35s ease-out;
+    overflow-y: auto;
+    max-height: calc(100vh - 230px);
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #2D2D2D;
+    background: #111111;
+    color: #E1E1E1;
+    border-radius: 12px;
+    transition: 0.25s;
+}
+
+input:focus {
+    border-color: #E60023;
+    box-shadow: 0px 0px 7px rgba(230, 0, 35, 0.45);
+}
+
+/* Label */
+label {
+    font-weight: 600;
+    color: #E1E1E1;
+}
+
+/* Botão */
+.submit-btn {
+    background: #E60023 !important;
+    color: white !important;
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.submit-btn:hover {
+    background: #c2001d !important;
+    transform: scale(1.03);
+}
+
+/* Link */
+.register-hint {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #cfcfcf;
+}
+
+.register-hint a {
+    color: #E60023;
+    font-weight: 600;
+}
+
+.register-hint a:hover {
+    text-decoration: underline;
+}
+
+/* Animação */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; }
+}
