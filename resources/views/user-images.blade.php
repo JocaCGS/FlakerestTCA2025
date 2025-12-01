@@ -61,6 +61,7 @@
                         @endcan
 
                         <a href="{{ route('upload.makepdf', $img->id) }}" class="btn pdf">PDF</a>
+                        
                     </div>
                 </div>
             @endforeach
